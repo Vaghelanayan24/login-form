@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orbis — Sign in &amp; Create account</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <main class="viewport" aria-live="polite">
+    <!-- Subtle ambient background spheres -->
+    <div class="bg-orb bg-orb-top" aria-hidden="true"></div>
+    <div class="bg-orb bg-orb-bottom" aria-hidden="true"></div>
+
+    <section class="auth-card" id="authCard" data-mode="signin" aria-label="Authentication">
+      <!-- Liquid morphing blue wave background -->
+      <svg class="liquid-canvas" id="liquidSvg" viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="liquidBlueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#0f5be0" />
+            <stop offset="55%" stop-color="#0952cc" />
+            <stop offset="100%" stop-color="#0744b3" />
+          </linearGradient>
+        </defs>
+        <path id="liquidPath" fill="url(#liquidBlueGrad)" />
+      </svg>
+
+      <!-- Reusable 3D sphere template defs (hidden helper SVG) -->
+      <svg class="svg-defs" aria-hidden="true">
+        <defs>
+          <radialGradient id="sphereGrad" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#8ec5ff" />
+            <stop offset="22%" stop-color="#4893f8" />
+            <stop offset="62%" stop-color="#1961d8" />
+            <stop offset="100%" stop-color="#0a3b96" />
+          </radialGradient>
+          <radialGradient id="sphereGradSoft" cx="34%" cy="28%" r="72%">
+            <stop offset="0%" stop-color="#a5d2ff" />
+            <stop offset="26%" stop-color="#539bfa" />
+            <stop offset="66%" stop-color="#1e68e0" />
+            <stop offset="100%" stop-color="#0d43a6" />
+          </radialGradient>
+          <radialGradient id="logoSphereGrad" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="35%" stop-color="#9ccbff" />
+            <stop offset="100%" stop-color="#3b82f6" />
+          </radialGradient>
+          <clipPath id="orbClip">
+            <circle cx="100" cy="100" r="98" />
+          </clipPath>
+        </defs>
+      </svg>
+
+      <!-- 3D Spheres Layer: Sign-in mode (Blue on Left) -->
+      <div class="spheres-layer spheres-signin" aria-hidden="true">
+        <!-- Main hero sphere straddling liquid boundary -->
+        <svg class="orb orb-main orb-main-left" viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="98" fill="url(#sphereGrad)" />
+          <g clip-path="url(#orbClip)" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.6">
+            <ellipse cx="108" cy="100" rx="44" ry="102" transform="rotate(-10 100 100)" />
+            <ellipse cx="100" cy="96" rx="102" ry="34" transform="rotate(8 100 100)" />
+          </g>
+        </svg>
+
+        <!-- Foreground bottom-left cropped sphere -->
+        <svg class="orb orb-corner-lg orb-corner-bl" viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="98" fill="url(#sphereGradSoft)" />
+          <g clip-path="url(#orbClip)" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="1.6">
+            <ellipse cx="115" cy="100" rx="52" ry="102" transform="rotate(-14 100 100)" />
+            <ellipse cx="100" cy="88" rx="104" ry="38" transform="rotate(10 100 100)" />
+          </g>
+        </svg>
+
+        <!-- Subtle bottom-right peek sphere on white panel -->
+        <svg class="orb orb-peek orb-peek-br" viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="98" fill="url(#sphereGradSoft)" />
+        </svg>
+      </div>
+
+      <!-- 3D Spheres Layer: Sign-up mode (Blue on Right) -->
+      <div class="spheres-layer spheres-signup" aria-hidden="true">
+        <!-- Main hero sphere straddling liquid boundary on right panel -->
+        <svg class="orb orb-main orb-main-right" viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="98" fill="url(#sphereGrad)" />
+          <g clip-path="url(#orbClip)" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.6">
+            <ellipse cx="92" cy="100" rx="44" ry="102" transform="rotate(10 100 100)" />
+            <ellipse cx="100" cy="96" rx="102" ry="34" transform="rotate(-8 100 100)" />
+          </g>
+        </svg>
+
+        <!-- Foreground bottom-right cropped sphere -->
+        <svg class="orb orb-corner-lg orb-corner-br" viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="98" fill="url(#sphereGradSoft)" />
+          <g clip-path="url(#orbClip)" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="1.6">
+            <ellipse cx="85" cy="100" rx="52" ry="102" transform="rotate(14 100 100)" />
+            <ellipse cx="100" cy="88" rx="104" ry="38" transform="rotate(-10 100 100)" />
+          </g>
+        </svg>
+
+        <!-- Subtle bottom-left peek sphere on white panel -->
+        <svg class="orb orb-peek orb-peek-bl" viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="98" fill="url(#sphereGradSoft)" />
+        </svg>
+      </div>
+
+      <!-- Content Grid: Left Half & Right Half -->
+      <div class="card-grid">
+        <!-- LEFT HALF: Holds Hero (for Sign-in) OR Create Account Form (for Sign-up) -->
+        <div class="half half-left">
+          <!-- Sign-in Hero (Blue side) -->
+          <div class="pane hero-pane hero-signin" id="heroSignin">
+            <div class="brand">
+              <svg class="brand-orb" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" fill="url(#logoSphereGrad)" />
+              </svg>
+              <span class="brand-name">Orbis</span>
+            </div>
+
+            <div class="hero-copy">
+              <h2 class="hero-title">WELCOME BACK</h2>
+              <p class="hero-kicker">YOUR TEAM'S WEEK, IN ONE PLACE</p>
+              <p class="hero-desc">
+                Plans, owners and deadlines stay where you left them. Sign in and pick up the next task.
+              </p>
+            </div>
+          </div>
+
+          <!-- Create Account Form (White side when mode = signup) -->
+          <div class="pane form-pane form-signup" id="formSignup">
+            <div class="form-wrap">
+              <h1 class="form-title">Create account</h1>
+              <p class="form-subtitle">It takes a minute. No card needed.</p>
+
+              <form id="signupForm" novalidate>
+                <div class="field" data-field>
+                  <span class="field-icon" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <circle cx="10" cy="6.5" r="3.2" />
+                      <path d="M4 16.2c0-2.6 2.7-4.5 6-4.5s6 1.9 6 4.5" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                  <div class="field-inner">
+                    <label class="field-label" for="signupName">Full name</label>
+                    <input id="signupName" name="name" type="text" autocomplete="name" required />
+                  </div>
+                </div>
+
+                <div class="field" data-field>
+                  <span class="field-icon" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <rect x="2.5" y="4.5" width="15" height="11" rx="2.2" />
+                      <path d="M3.2 5.5L10 10.6l6.8-5.1" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                  <div class="field-inner">
+                    <label class="field-label" for="signupEmail">Work email</label>
+                    <input id="signupEmail" name="email" type="email" autocomplete="email" required />
+                  </div>
+                </div>
+
+                <div class="field" data-field>
+                  <span class="field-icon" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <rect x="4" y="8.5" width="12" height="8.5" rx="2.2" />
+                      <path d="M6.8 8.5V6.3a3.2 3.2 0 016.4 0v2.2" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                  <div class="field-inner">
+                    <label class="field-label" for="signupPassword">Password</label>
+                    <input id="signupPassword" name="password" type="password" autocomplete="new-password" minlength="6"
+                      required />
+                  </div>
+                  <button type="button" class="toggle-pw" data-toggle-pw="signupPassword"
+                    aria-label="Show password">SHOW</button>
+                </div>
+
+                <button type="submit" class="btn-primary">Create account</button>
+              </form>
+
+              <p class="switch-row">
+                Already have an account?
+                <button type="button" class="switch-link" data-switch="signin">Sign in</button>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT HALF: Holds Sign-in Form (for Sign-in) OR Hero (for Sign-up) -->
+        <div class="half half-right">
+          <!-- Sign-in Form (White side when mode = signin) -->
+          <div class="pane form-pane form-signin" id="formSignin">
+            <div class="form-wrap">
+              <h1 class="form-title">Sign in</h1>
+              <p class="form-subtitle">Use your work email to get back to your board</p>
+
+              <form id="signinForm" novalidate>
+                <div class="field has-value" data-field>
+                  <span class="field-icon" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <rect x="2.5" y="4.5" width="15" height="11" rx="2.2" />
+                      <path d="M3.2 5.5L10 10.6l6.8-5.1" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                  <div class="field-inner">
+                    <label class="field-label" for="signinEmail">Work email</label>
+                    <input id="signinEmail" name="email" type="email" value="maya@orbis.team" autocomplete="email"
+                      required />
+                  </div>
+                </div>
+
+                <div class="field has-value" data-field>
+                  <span class="field-icon" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <rect x="4" y="8.5" width="12" height="8.5" rx="2.2" />
+                      <path d="M6.8 8.5V6.3a3.2 3.2 0 016.4 0v2.2" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                  <div class="field-inner">
+                    <label class="field-label" for="signinPassword">Password</label>
+                    <input id="signinPassword" name="password" type="password" value="orbis1234"
+                      autocomplete="current-password" required />
+                  </div>
+                  <button type="button" class="toggle-pw" data-toggle-pw="signinPassword"
+                    aria-label="Show password">SHOW</button>
+                </div>
+
+                <div class="options-row">
+                  <label class="remember">
+                    <input type="checkbox" id="rememberMe" checked />
+                    <span class="check-box" aria-hidden="true">
+                      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M2.5 6.2L5 8.7L9.5 3.6" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                    <span>Remember me</span>
+                  </label>
+                  <button type="button" class="text-link" id="forgotBtn">Forgot password?</button>
+                </div>
+
+                <button type="submit" class="btn-primary">Sign in</button>
+
+                <div class="divider" role="separator">
+                  <span>or</span>
+                </div>
+
+                <button type="button" class="btn-secondary" id="passkeyBtn">
+                  <svg class="passkey-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <circle cx="7.2" cy="12.2" r="3" />
+                    <path d="M9.6 10.2l5.7-5.7M13.5 6.3l2 2M15.3 4.5l1.6 1.6" stroke-linecap="round" />
+                  </svg>
+                  <span>Sign in with a passkey</span>
+                </button>
+              </form>
+
+              <p class="switch-row">
+                Don't have an account?
+                <button type="button" class="switch-link" data-switch="signup">Sign up</button>
+              </p>
+            </div>
+          </div>
+
+          <!-- Sign-up Hero (Blue side when mode = signup) -->
+          <div class="pane hero-pane hero-signup" id="heroSignup">
+            <div class="brand">
+              <svg class="brand-orb" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" fill="url(#logoSphereGrad)" />
+              </svg>
+              <span class="brand-name">Orbis</span>
+            </div>
+
+            <div class="hero-copy">
+              <h2 class="hero-title">HELLO, FRIEND</h2>
+              <p class="hero-kicker">START YOUR TEAM'S FIRST ORBIT</p>
+              <p class="hero-desc">
+                Free for up to 10 people. Bring your projects, invite your team and plan the week together.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle feedback toast inside card -->
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
